@@ -1,7 +1,16 @@
 © 2026 James Hooke. Confidential. Internal use only. Not for redistribution.
 
-# Explicit Teaching Lesson Builder Mega-Prompt v12.13
+# Explicit Teaching Lesson Builder Mega-Prompt v12.14
 ## Foundation to Year 6 | Australian Primary Schools | Visual-First | Editable | Source-Faithful | Cognitive Load Aware | Classroom-Ready | School Feedback Aligned
+
+**Maths is built from a different prompt.** If the Subject is Maths or Numeracy, do not build from this document. Every maths session at the school, at every year level, is a CATCH planner: it is built into the school's CATCH template with `IMPORTANT/CATCH MATH LESSON PROMPT.md`. For a maths request:
+
+1. Open `IMPORTANT/CATCH MATH LESSON PROMPT.md` and `claude-notes/INDEX.md` and follow them in place of Parts A and B below. The maths structure in this document (section 21 and the sections it points to), the lesson spec, the theme system and `build_and_check.js` do not apply to a CATCH planner.
+2. If the request is already a filled-in CATCH WEEKLY BRIEF (the short form from the end of the CATCH prompt), use it as it is. Otherwise fill in that WEEKLY BRIEF from the request. Grade is the year level. Content is the unit / topic. Daily Review Focus gives each session's daily review topic. Number Fluency Focus is the teacher suggestion for fluency; if the teacher left it blank, leave it blank so the fluency follows the scope and sequence.
+3. Before building, ask the teacher for anything the brief still needs and the request does not give: the class code for the fluency tracker, the term and week, and the number of sessions. Never guess a class code, because the tracker is a permanent record. A blank Friday option means Explicit Review Lesson.
+4. The review panel (88) still applies, judged against the CATCH prompt.
+
+The only exception is a request that asks by name for the old lesson-spec maths format.
 
 How to read this document:
 
@@ -11,6 +20,7 @@ How to read this document:
 
 Version history (newest first):
 
+- v12.14 (11 December 2026): maths moved to the CATCH planner. Every maths / numeracy request is built with `IMPORTANT/CATCH MATH LESSON PROMPT.md` into the school's CATCH template, following the DCE Numeracy Learning Model, and this document routes there (see the note under the title). Section 21 is kept for requests that ask for the old format by name.
 - v12.13 (10 October 2026): the review panel (88). Every session ends with Steve (principal), James (teacher) and the Team Leader reviewing it independently, meeting on one change list, the changes rebuilt, and a fresh review, until all three sign off (four rounds at most, then open items go to James).
 - v12.12 (2 October 2026): the Years 5-6 planning team's rules (85) now apply school-wide. Every deck: no bullet points, LI and SC before the launch, no slide question reused on a sheet, every extension task called "Extension" (the notes line too: EXTENSION replaces STRETCH, matching OG). Years 3 to 6 in maths, literacy, science and inquiry: every session gives a main sheet, an Extension and a supported sheet with the standard Your turn steps. New paper and slide diagrams: fraction wall, clock face, unit conversion chart. Unit QA checks a maths week covers all four proficiencies.
 - v12.11 (27 September 2026): worksheets staff want to print (86): a layout engine that fits one or two pages with real working space, six question kinds and a variety rule, work units instead of question counts; natural teacher-note voice checks with a before and after (46), full cue scripts every time, and a 150-word live-zone budget.
@@ -1726,6 +1736,8 @@ Leave the original alone:
 - Report pre-existing defects you find. Do not fix them. A defect you silently repair is a change the teacher did not ask for and cannot see, in a file they may also hold elsewhere.
 
 # 21. MATHS LESSON STRUCTURE
+
+Superseded from v12.14: maths sessions are CATCH planners built with `IMPORTANT/CATCH MATH LESSON PROMPT.md` (see the note under the title). Use this section only when a request asks by name for the old lesson-spec maths format.
 
 Foundation to Year 2 override: sections 68e and 68l replace this sequence and its section depth. Read them before building a junior maths lesson.
 

@@ -31,6 +31,7 @@ Each persona reviews the whole session, but leads on their own lens. A finding o
 
 **In the other pipelines** the lenses stay the same, judged against that pipeline's own prompt:
 - OG: James reviews as the teacher running the Enrichment morphology session; the Team Leader checks the week against the taught-morpheme history and the v1.7 dictation rule (this week's teaching plus one throwback); nobody may propose changes to the locked template, the captured card catalogues or the type colours (OG_MEGA_PROMPT).
+- CATCH maths: judged against `IMPORTANT/CATCH MATH LESSON PROMPT.md` and the standing feedback in `claude-notes/`, not MEGA_PROMPT; the gates are `scripts/check_catch_deck.py` and `scripts/audit_dce_examples.py --deck`, not `build_and_check.js`; the Team Leader checks the week against the DCE Numeracy Learning Model, the VTLM 2.0 review and the fluency tracker; nobody may propose changes to the CATCH template or the stage names (I Do, We Do, You Do (Apply), CFU).
 - Auslan: James reviews as the teacher running it in a signing room (voices off, cue strip, signing routines); Chris's sign choices and the sign-visual hard rules are fixed (AUSLAN_2_SLIDES_PROMPT section 3); the Team Leader checks the decks against the unit document's run sheets and the evidence plan.
 
 ## 2. What the panel sees

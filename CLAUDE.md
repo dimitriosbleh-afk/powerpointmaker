@@ -68,6 +68,8 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 Node.js project using PptxGenJS to generate explicit teaching slide decks with companion PDF resources. Theme system provides 150 pre-built palettes across 5 subjects x 5 year levels x 6 weekly variants.
 
+**Maths is the exception: every maths / numeracy session is a CATCH planner.** It is built with `IMPORTANT/CATCH MATH LESSON PROMPT.md` into the school's CATCH template deck, not with a lesson spec, the theme system or PptxGenJS. Read "CATCH Maths Decks - Separate Pipeline" below before planning or building any maths.
+
 ## Commands
 
 ```bash
@@ -99,6 +101,11 @@ output/                    # Per-lesson folders (PPTX + companion PDFs)
 IMPORTANT/MEGA_PROMPT.md   # Pedagogical framework - paste into conversation when planning lessons
 IMPORTANT/CAT_REVIEW_PROTOCOL.md  # School protocol for reviewing CATs (keep/revise/remove, five checks) - follow it for any CAT review
 docs/                      # Deep reference docs (read when needed, not every session)
+IMPORTANT/CATCH MATH LESSON PROMPT.md  # Maths: the CATCH planner prompt (weekly brief + every rule + fluency scope and sequence)
+claude-notes/              # Maths: standing school feedback and build gotchas for CATCH - read INDEX.md first
+builds/_catch_*.py, _dce*  # Maths: CATCH shared frames, the four model weeks, every 2026 unit's visual library (python-pptx)
+templates/                 # Maths: the school's CATCH template deck (never edit)
+SETUP/                     # Maths kit installers + check_setup.py for setting up another computer
 ```
 
 **Lessons are specs, not scripts.** A lesson is authored as `builds/<unit>_<session>.json` (schema: `docs/lesson-spec.md`; golden exemplars: `builds/exemplar_*.json`, one each for Foundation numeracy, Year 2 literacy, Year 5/6 science and Year 5/6 numeracy). The spec carries content and intent; `themes/lesson/buildLesson.js` chooses every builder, size, colour and reveal. Validation is strict and names the field and the fix. Write a JavaScript build script only when a spec cannot express a slide, say why, and extend the shared layer if the need will recur. Never copy patterns from `_archive/lessons/`.
@@ -318,6 +325,91 @@ Visual reference deck: `node scripts/build_and_check.js builds/build_visual_cata
 - Do not use day names in resource filenames. Teachers run sessions on different days.
 - Do not use underscores in teacher-facing PDF filenames. Use spaces.
 
+## CATCH Maths Decks - Separate Pipeline
+
+**All maths / numeracy sessions, every year level, are CATCH planners.** The pipeline came
+from the school's maths lead (Jack) as the "CATCH Maths Planner Kit" and was merged here on
+11 Dec 2026. It replaces the lesson-spec route for maths: do not write a `builds/*.json`
+numeracy spec or use the numeracy theme for a maths session unless the user asks for the old
+format by name. Numeracy themes, exemplars and tests stay because other work uses them.
+
+CATCH decks do NOT use the theme system, PptxGenJS, lesson specs, `build_and_check.js`, the
+Glance notes format or the 10" x 5.625" layout rules. They are python-pptx builds that clone
+the school's CATCH template (13.333" x 7.5") and follow the prompt's own rules.
+
+**How a planner is made**
+
+1. The teacher pastes `IMPORTANT/CATCH MATH LESSON PROMPT.md` (top of the file down to the
+   `===== END OF CATCH PROMPT. SHIFT CLICK HERE. =====` marker) followed by their filled-in
+   WEEKLY BRIEF: the short `XYZ` form that sits below that marker (term and week, year level,
+   class code, topic, daily review topics, Friday option, optional files or links). An `XYZ`
+   left in place means blank. **Never append below that marker.** New rules go ABOVE it; the
+   marker and the teacher's form stay last, and the form stays plain enough for any teacher
+   to fill in. The fluency appendix generator
+   (`builds/build_fluency_scope_sequence.py --markdown`) keeps whatever follows its END
+   marker, so the form survives a regenerate.
+2. Before anything else, read `claude-notes/INDEX.md` and every note it lists that touches
+   the task. They are the school's standing feedback and the gotchas from earlier builds:
+   part of the brief, not background. ("Jack" in the notes is the maths lead who wrote them;
+   "the user" there is Jack, not the person in this session.)
+3. Follow the prompt exactly. Shared machinery: `builds/_catch_lib.py` and
+   `builds/_catch_frames.py` (`session_dce`, `stage_chevron`, `summarise_divider`,
+   `dce_timing`, `dce_relabel`). A week is one per-unit Python script that imports them and
+   supplies one `SESSION_N` config dict per session, plus a `build_catch_*_resources.js`
+   for the PDFs (`builds/_catch_ws_lib.js`). Model weeks to copy: `builds/build_catch_dce_examples.py`
+   with `_dce1*`, `_dce2*`, `_dce34*`, `_dce56*`; finished decks in
+   `output/CATCH_DCE_Model_Examples/`.
+4. Output: `output/<new week folder>/` holding one combined deck and a flat `Resources/` folder.
+
+**Facts about this copy**
+
+- The template is `templates/Session 1, Week 8 -  Number_ Addition & Subtraction 9.pptx`
+  (two spaces after the dash). `_catch_lib.py` reads it from there. Never edit it.
+- VTLM 2.0 documents and the school's DCE Maths Instructional Model Overview are in
+  `reference/`. Where the prompt or a note says "Downloads", look in `reference/` or
+  `templates/`.
+- `output/` holds the reference decks (`CATCH_DCE_Model_Examples/`,
+  `CATCH_Intro_Slides_and_Fluency/`, `CATCH_Fluency_Scope_and_Sequence/`, every Term 3-4
+  2026 CATCH week) and `output/_dce_pdf/`. Build scripts read PDFs from these folders: do
+  not delete or rename them. `output/` and `reference/` are gitignored, so they do not
+  travel through git - copy them from the kit on any other computer.
+- `IMPORTANT/CATCH Fluency Tracker.json` is this machine's fluency log. Only
+  `scripts/fluency_tracker.py` writes to it; never edit it by hand. Use a class code only
+  this machine tracks.
+- `builds/build_catch_camp_cat_deck.py` (a one-off Term 4 assessment deck) reads a file from
+  the original computer's Downloads. It is not part of the weekly planner.
+- This machine runs Python 3.13, not the kit's pinned 3.12, so `python SETUP/check_setup.py`
+  reports that line as MISSING. On 11 Dec 2026 all four model weeks rebuilt here
+  byte-identical to the kit's and all 61 model PDFs matched, so it is safe. Do not pip or
+  npm install different versions to "fix" it.
+- Never fork `_catch_frames.py` for one week. Extend the shared frame if the need will
+  recur, then confirm the model weeks still build identically
+  (`python builds/build_catch_dce_examples.py all`).
+
+**Rules that differ from the rest of this file**
+
+- Notes are plain ASCII with `SAY:` / `DO:` / `TEACHER NOTES:` and one `CLICK n -` block per
+  click, closed by an `ANIMATION: N clicks` line. That is the CATCH format and the gate
+  checks it; the Glance format does not apply.
+- A question and its answer live on one slide with an Appear click reveal.
+- Exit tickets are a whiteboard slide, never a printed PDF
+  (`claude-notes/exit-tickets-on-whiteboards.md`).
+- Stage names are I Do, We Do, You Do (Apply) and CFU. Never Launch, Explore, Summarise or
+  Hinge.
+- Write every build script and per-unit module in the main conversation, never in a
+  subagent (same rule as "Build Script Authoring").
+
+**QA, in this order**
+
+1. `python scripts/check_catch_deck.py "output/<week folder>/<deck>.pptx"` (seven gates) and
+   `python scripts/audit_dce_examples.py --deck "<week folder>"` (every row PASS). A failing
+   gate is a blocker.
+2. Visual QA: `python scripts/qa_render.py` or `python scripts/pptx_to_images.py "<deck>.pptx"`,
+   and every PDF page. Look at them.
+3. The VTLM 2.0 review the prompt asks for, then the review panel (`IMPORTANT/REVIEW_PANEL.md`).
+4. Record the week in the fluency tracker.
+5. Google Slides / PowerPoint compatibility is the teacher's check: report it as pending.
+
 ## Orton-Gillingham (OG) Decks - Separate Pipeline
 
 OG morphology session decks do NOT use the theme system, PptxGenJS, or `builds/`.
@@ -510,6 +602,7 @@ Do not say "QA passed" unless the Google Slides compatibility pass in step 5 is 
 
 ```bash
 pip install "markitdown[pptx]" Pillow pymupdf   # Python: content + visual QA
+pip install python-pptx lxml python-docx        # Python: CATCH maths builds (pinned versions: SETUP/requirements.txt)
 npm install                                     # Node: pptxgenjs, pdfkit, react-icons, sharp, @resvg/resvg-js (sync icon rendering)
 # LibreOffice (soffice) only needed for optional local image preview
 ```

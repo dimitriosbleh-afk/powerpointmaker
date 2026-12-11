@@ -1,0 +1,978 @@
+{
+ "_about": "Term 4 Week 6 2026 Space: grids, maps and locations (Year 3/4). One source for every map on the slides (_map_vis.py) and the PDFs (_catch_map_ws_vis.js). Places are [name, col, row, pictogram, colour]; col 0 = A (west), row 0 = row 1 (north, top). Features are [kind, col, row, w, h, label]. Grid references match the Week 7 Camp CAT: letters across the top, numbers down the side, north at the top.",
+ "classroom": {
+  "title": "Our Classroom",
+  "cols": 6,
+  "rows": 4,
+  "bg": "F4EEDF",
+  "walls": true,
+  "features": [
+   [
+    "board",
+    2,
+    0,
+    2,
+    0,
+    "Whiteboard"
+   ]
+  ],
+  "places": [
+   [
+    "Sink",
+    0,
+    0,
+    "drop",
+    "1F77B4"
+   ],
+   [
+    "Teacher desk",
+    2,
+    0,
+    "teacher",
+    "5A6570"
+   ],
+   [
+    "Table 1",
+    1,
+    1,
+    "group",
+    "8A5A2B"
+   ],
+   [
+    "Table 2",
+    3,
+    1,
+    "group",
+    "8A5A2B"
+   ],
+   [
+    "Computers",
+    5,
+    1,
+    "tv",
+    "5A6570"
+   ],
+   [
+    "Table 3",
+    1,
+    2,
+    "group",
+    "8A5A2B"
+   ],
+   [
+    "Table 4",
+    3,
+    2,
+    "group",
+    "8A5A2B"
+   ],
+   [
+    "Reading mat",
+    5,
+    2,
+    "read",
+    "C0392B"
+   ],
+   [
+    "Door",
+    0,
+    3,
+    "exit",
+    "2F6B4F"
+   ],
+   [
+    "Bin",
+    1,
+    3,
+    "recycle",
+    "2F7D4F"
+   ],
+   [
+    "Bookshelf",
+    5,
+    3,
+    "books",
+    "6B4F9E"
+   ]
+  ]
+ },
+ "park": {
+  "title": "Wattle Park",
+  "cols": 6,
+  "rows": 4,
+  "bg": "E6F1DC",
+  "features": [
+   [
+    "water",
+    4,
+    0,
+    2,
+    2,
+    "Pond"
+   ]
+  ],
+  "places": [
+   [
+    "Big tree",
+    0,
+    0,
+    "tree",
+    "3F7D2B"
+   ],
+   [
+    "Sandpit",
+    1,
+    0,
+    "shovel",
+    "B9770E"
+   ],
+   [
+    "Playground",
+    2,
+    0,
+    "park",
+    "C0392B"
+   ],
+   [
+    "Picnic table",
+    3,
+    0,
+    "cutlery",
+    "5A6570"
+   ],
+   [
+    "Tree",
+    1,
+    1,
+    "tree",
+    "3F7D2B"
+   ],
+   [
+    "Tap",
+    0,
+    2,
+    "drop",
+    "1F77B4"
+   ],
+   [
+    "Tree",
+    3,
+    2,
+    "tree",
+    "3F7D2B"
+   ],
+   [
+    "Ducks",
+    4,
+    2,
+    "bird",
+    "B9770E"
+   ],
+   [
+    "Gate",
+    0,
+    3,
+    "exit",
+    "2F6B4F"
+   ],
+   [
+    "Bike rack",
+    1,
+    3,
+    "bike",
+    "1F77B4"
+   ],
+   [
+    "Bin",
+    2,
+    3,
+    "recycle",
+    "2F7D4F"
+   ],
+   [
+    "BBQ",
+    3,
+    3,
+    "fire",
+    "D35400"
+   ],
+   [
+    "Shelter",
+    4,
+    3,
+    "house",
+    "8A5A2B"
+   ],
+   [
+    "Tree",
+    5,
+    3,
+    "tree",
+    "3F7D2B"
+   ]
+  ]
+ },
+ "school": {
+  "title": "Our School Yard",
+  "cols": 6,
+  "rows": 4,
+  "bg": "EEF2E6",
+  "features": [
+   [
+    "oval",
+    3,
+    2,
+    3,
+    2,
+    "Oval"
+   ]
+  ],
+  "places": [
+   [
+    "Office",
+    0,
+    0,
+    "info",
+    "1F77B4"
+   ],
+   [
+    "Library",
+    1,
+    0,
+    "books",
+    "6B4F9E"
+   ],
+   [
+    "Garden",
+    2,
+    0,
+    "plant",
+    "3F7D2B"
+   ],
+   [
+    "Art room",
+    3,
+    0,
+    "palette",
+    "C0392B"
+   ],
+   [
+    "Music room",
+    4,
+    0,
+    "music",
+    "8A5A2B"
+   ],
+   [
+    "Gym",
+    5,
+    0,
+    "medal",
+    "B9770E"
+   ],
+   [
+    "Tap",
+    0,
+    1,
+    "drop",
+    "1F77B4"
+   ],
+   [
+    "Tree",
+    1,
+    1,
+    "tree",
+    "3F7D2B"
+   ],
+   [
+    "Lunch tables",
+    2,
+    1,
+    "cutlery",
+    "5A6570"
+   ],
+   [
+    "Tree",
+    4,
+    1,
+    "tree",
+    "3F7D2B"
+   ],
+   [
+    "Canteen",
+    0,
+    2,
+    "burger",
+    "D35400"
+   ],
+   [
+    "Bins",
+    1,
+    2,
+    "recycle",
+    "2F7D4F"
+   ],
+   [
+    "Playground",
+    2,
+    2,
+    "park",
+    "C0392B"
+   ],
+   [
+    "Gate",
+    0,
+    3,
+    "exit",
+    "2F6B4F"
+   ],
+   [
+    "Car park",
+    1,
+    3,
+    "car",
+    "5A6570"
+   ],
+   [
+    "Bike shed",
+    2,
+    3,
+    "bike",
+    "1F77B4"
+   ]
+  ]
+ },
+ "show": {
+  "title": "Show Day",
+  "cols": 6,
+  "rows": 5,
+  "bg": "F3EBD9",
+  "features": [],
+  "places": [
+   [
+    "Info",
+    0,
+    0,
+    "info",
+    "1F77B4"
+   ],
+   [
+    "Cow shed",
+    1,
+    0,
+    "cow",
+    "5A6570"
+   ],
+   [
+    "Nursery",
+    2,
+    0,
+    "rabbit",
+    "8A5A2B"
+   ],
+   [
+    "Showbags",
+    3,
+    0,
+    "gift",
+    "C0392B"
+   ],
+   [
+    "Stage",
+    4,
+    0,
+    "music",
+    "6B4F9E"
+   ],
+   [
+    "Fireworks",
+    5,
+    0,
+    "star",
+    "B9770E"
+   ],
+   [
+    "Gate",
+    0,
+    1,
+    "exit",
+    "2F6B4F"
+   ],
+   [
+    "Ice cream",
+    2,
+    1,
+    "iceCream",
+    "D35400"
+   ],
+   [
+    "First aid",
+    3,
+    1,
+    "firstAid",
+    "C0392B"
+   ],
+   [
+    "Rides",
+    5,
+    1,
+    "rocket",
+    "1F77B4"
+   ],
+   [
+    "Horse ring",
+    1,
+    2,
+    "horse",
+    "8A5A2B"
+   ],
+   [
+    "Burgers",
+    3,
+    2,
+    "burger",
+    "D35400"
+   ],
+   [
+    "Games",
+    4,
+    2,
+    "game",
+    "6B4F9E"
+   ],
+   [
+    "Car park",
+    0,
+    3,
+    "car",
+    "5A6570"
+   ],
+   [
+    "Prizes",
+    1,
+    3,
+    "trophy",
+    "B9770E"
+   ],
+   [
+    "Tables",
+    3,
+    3,
+    "cutlery",
+    "5A6570"
+   ],
+   [
+    "Drinks",
+    5,
+    3,
+    "cup",
+    "1F77B4"
+   ],
+   [
+    "Bus stop",
+    0,
+    4,
+    "bus",
+    "2F6B4F"
+   ],
+   [
+    "Pizza",
+    4,
+    4,
+    "pizza",
+    "D35400"
+   ]
+  ]
+ },
+ "festival": {
+  "title": "Food Festival",
+  "cols": 6,
+  "rows": 5,
+  "bg": "FBF0E4",
+  "features": [],
+  "places": [
+   [
+    "Gate",
+    0,
+    0,
+    "exit",
+    "2F6B4F"
+   ],
+   [
+    "Info",
+    1,
+    0,
+    "info",
+    "1F77B4"
+   ],
+   [
+    "Stage",
+    3,
+    0,
+    "music",
+    "6B4F9E"
+   ],
+   [
+    "First aid",
+    5,
+    0,
+    "firstAid",
+    "C0392B"
+   ],
+   [
+    "Pizza",
+    1,
+    1,
+    "pizza",
+    "D35400"
+   ],
+   [
+    "Tables",
+    3,
+    1,
+    "cutlery",
+    "5A6570"
+   ],
+   [
+    "Drinks",
+    4,
+    1,
+    "cup",
+    "1F77B4"
+   ],
+   [
+    "Bins",
+    0,
+    2,
+    "recycle",
+    "2F7D4F"
+   ],
+   [
+    "Ice cream",
+    2,
+    2,
+    "iceCream",
+    "D35400"
+   ],
+   [
+    "Burgers",
+    4,
+    2,
+    "burger",
+    "D35400"
+   ],
+   [
+    "Fruit",
+    5,
+    2,
+    "cherries",
+    "C0392B"
+   ],
+   [
+    "Bread",
+    1,
+    3,
+    "bread",
+    "B9770E"
+   ],
+   [
+    "Cakes",
+    3,
+    3,
+    "cookie",
+    "8A5A2B"
+   ],
+   [
+    "Bike park",
+    0,
+    4,
+    "bike",
+    "1F77B4"
+   ],
+   [
+    "Bus stop",
+    4,
+    4,
+    "bus",
+    "2F6B4F"
+   ],
+   [
+    "Car park",
+    5,
+    4,
+    "car",
+    "5A6570"
+   ]
+  ]
+ },
+ "gardens": {
+  "title": "Botanic Gardens",
+  "cols": 7,
+  "rows": 5,
+  "bg": "E6F1DC",
+  "features": [
+   [
+    "water",
+    2,
+    2,
+    2,
+    2,
+    "Lake"
+   ]
+  ],
+  "places": [
+   [
+    "Roses",
+    0,
+    0,
+    "flower",
+    "C0392B"
+   ],
+   [
+    "Cactuses",
+    2,
+    0,
+    "cactus",
+    "3F7D2B"
+   ],
+   [
+    "Big tree",
+    4,
+    0,
+    "tree",
+    "3F7D2B"
+   ],
+   [
+    "Butterflies",
+    6,
+    0,
+    "butterfly",
+    "6B4F9E"
+   ],
+   [
+    "Fountain",
+    1,
+    1,
+    "drop",
+    "1F77B4"
+   ],
+   [
+    "Cafe",
+    3,
+    1,
+    "cup",
+    "8A5A2B"
+   ],
+   [
+    "Herbs",
+    5,
+    1,
+    "leaf",
+    "3F7D2B"
+   ],
+   [
+    "Sundial",
+    4,
+    2,
+    "sun",
+    "B9770E"
+   ],
+   [
+    "Playground",
+    1,
+    3,
+    "park",
+    "C0392B"
+   ],
+   [
+    "Picnic area",
+    5,
+    3,
+    "cutlery",
+    "5A6570"
+   ],
+   [
+    "Main gate",
+    0,
+    4,
+    "exit",
+    "2F6B4F"
+   ],
+   [
+    "Car park",
+    6,
+    4,
+    "car",
+    "5A6570"
+   ]
+  ],
+  "compass_cell": [
+   6,
+   2
+  ]
+ },
+ "zoo": {
+  "title": "City Zoo",
+  "cols": 6,
+  "rows": 5,
+  "bg": "EEF2E6",
+  "features": [],
+  "places": [
+   [
+    "Lookout",
+    0,
+    0,
+    "binoculars",
+    "8A5A2B"
+   ],
+   [
+    "Gift shop",
+    2,
+    0,
+    "gift",
+    "C0392B"
+   ],
+   [
+    "Horses",
+    4,
+    0,
+    "horse",
+    "8A5A2B"
+   ],
+   [
+    "Butterflies",
+    1,
+    1,
+    "butterfly",
+    "6B4F9E"
+   ],
+   [
+    "Aquarium",
+    3,
+    1,
+    "fish",
+    "1F77B4"
+   ],
+   [
+    "Info",
+    5,
+    1,
+    "info",
+    "1F77B4"
+   ],
+   [
+    "Aviary",
+    0,
+    2,
+    "bird",
+    "B9770E"
+   ],
+   [
+    "Picnic area",
+    2,
+    2,
+    "cutlery",
+    "5A6570"
+   ],
+   [
+    "Big cats",
+    4,
+    2,
+    "cat",
+    "D35400"
+   ],
+   [
+    "Petting zoo",
+    1,
+    3,
+    "rabbit",
+    "8A5A2B"
+   ],
+   [
+    "Farmyard",
+    3,
+    3,
+    "cow",
+    "5A6570"
+   ],
+   [
+    "First aid",
+    5,
+    3,
+    "firstAid",
+    "C0392B"
+   ],
+   [
+    "Gate",
+    0,
+    4,
+    "exit",
+    "2F6B4F"
+   ],
+   [
+    "Cafe",
+    1,
+    4,
+    "cup",
+    "8A5A2B"
+   ],
+   [
+    "Playground",
+    3,
+    4,
+    "park",
+    "C0392B"
+   ],
+   [
+    "Car park",
+    5,
+    4,
+    "car",
+    "5A6570"
+   ]
+  ],
+  "compass_cell": [
+   5,
+   0
+  ]
+ },
+ "fair": {
+  "title": "School Fair",
+  "cols": 6,
+  "rows": 5,
+  "bg": "EEF2E6",
+  "features": [
+   [
+    "water",
+    2,
+    1,
+    2,
+    2,
+    "Pond"
+   ]
+  ],
+  "places": [
+   [
+    "Gate",
+    0,
+    0,
+    "exit",
+    "2F6B4F"
+   ],
+   [
+    "Info",
+    1,
+    0,
+    "info",
+    "1F77B4"
+   ],
+   [
+    "Stage",
+    4,
+    0,
+    "music",
+    "6B4F9E"
+   ],
+   [
+    "Face paint",
+    1,
+    1,
+    "palette",
+    "C0392B"
+   ],
+   [
+    "Cakes",
+    4,
+    1,
+    "cookie",
+    "8A5A2B"
+   ],
+   [
+    "Drinks",
+    5,
+    1,
+    "cup",
+    "1F77B4"
+   ],
+   [
+    "Ice cream",
+    0,
+    2,
+    "iceCream",
+    "D35400"
+   ],
+   [
+    "First aid",
+    5,
+    2,
+    "firstAid",
+    "C0392B"
+   ],
+   [
+    "Raffle",
+    1,
+    3,
+    "gift",
+    "B9770E"
+   ],
+   [
+    "Sausages",
+    3,
+    3,
+    "fire",
+    "D35400"
+   ],
+   [
+    "Games",
+    5,
+    3,
+    "game",
+    "6B4F9E"
+   ],
+   [
+    "Bike park",
+    0,
+    4,
+    "bike",
+    "1F77B4"
+   ],
+   [
+    "Plants",
+    1,
+    4,
+    "plant",
+    "3F7D2B"
+   ],
+   [
+    "Book stall",
+    4,
+    4,
+    "books",
+    "6B4F9E"
+   ],
+   [
+    "Car park",
+    5,
+    4,
+    "car",
+    "5A6570"
+   ]
+  ]
+ },
+ "mat": {
+  "title": "Grid mat",
+  "cols": 4,
+  "rows": 4,
+  "bg": "FFFFFF",
+  "features": [],
+  "places": [
+   [
+    "Start",
+    0,
+    3,
+    "star",
+    "D35400"
+   ]
+  ]
+ }
+}

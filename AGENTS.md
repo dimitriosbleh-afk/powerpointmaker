@@ -15,6 +15,9 @@ disagree.
   Start here.
 - **`IMPORTANT/MEGA_PROMPT.md`** - the pedagogical framework and the runtime
   prompt for building a lesson. The authority on lesson design.
+- **`IMPORTANT/CATCH MATH LESSON PROMPT.md`** - every maths / numeracy session.
+  Maths is a CATCH planner built into the school's template deck, a separate
+  pipeline from the lesson specs. Read `claude-notes/INDEX.md` first.
 - **`IMPORTANT/TEACHER_NOTES.md`** - adding notes to an existing deck.
 - **`IMPORTANT/OG_MEGA_PROMPT.md`** - Orton-Gillingham decks, which use a
   separate template-locked pipeline.

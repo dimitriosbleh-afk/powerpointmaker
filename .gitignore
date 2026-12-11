@@ -92,6 +92,11 @@ records/
 assets/auslan_video/
 assets/videos/
 
+# CATCH Maths Planner Kit: the Python and Node installers and the offline
+# wheels (130 MB of binaries). They come from the kit's USB, not from git.
+SETUP/installers/
+SETUP/python-wheels/
+
 # Working notes, including findings from Kate Watt's OG training material,
 # which she asked to stay inside the school (Oct 2026). Never commit.
 scratch/

@@ -1,0 +1,21 @@
+---
+name: fluency-scope-sequence-34
+description: "CATCH Number Fluency scope & sequences for 2027 (Foundation, Year 1, Year 2, Years 3-4, Years 5-6; 4 terms x 10 weeks x 5 sessions) - draft Word docs awaiting James's decisions before they go into the CATCH prompt"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 937632a1-e81a-4960-8f01-c48df7747929
+  modified: 2026-12-04T11:09:39.605Z
+---
+
+Built 2026-12-03. One builder, `builds/build_fluency_scope_sequence.py [2|34|56|all]` -> `output/CATCH_Fluency_Scope_and_Sequence/<Year> Number Fluency Scope and Sequence.docx` (+ PDF). Content per level in `builds/_fluency_ss2_data.py`, `_fluency_ss34_data.py`, `_fluency_ss56_data.py` (row helpers in `_fluency_ss_common.py`): each Session 1-4 row = I Do, We Do, You Do Mild Q1-2 / Core Q3-4 / Spicy Q5-6; Speedy rows = column 1/2/3 Mild/Core/Spicy.
+
+- Gates in the builder: `check_arithmetic()` evaluates every `a op b = c` chain exactly (Fractions: whole numbers, decimals, `3/4`, mixed `2 1/4`, negatives `−7`, `(−3)`); `check_shape()` enforces 10x5 and Speedy odd (+/−) / even (x) by goal wording; `check_codes()` requires every cited VC2 code to be in that level's DESCRIPTORS.
+- Level pitch: Year 2 = L1 Mild / L2 Core / L3 Spicy; Years 3-4 = L2 / L3-4 / L5; Years 5-6 = L4 / L5-6 / L7. Bridge rows are marked "Beyond Level N" in the links column.
+- Descriptor wording is verbatim from VCAA's `Mathematics – Curriculum.docx` (f10.vcaa.vic.edu.au/sites/default/files/2025-02/), descriptor = the line before each `CODE ||` row. Progression levels (AdS/MuS) from ACARA's AC v9 numeracy comparison doc. Neither was guessed.
+- T1 W1-2 of each level = the fluency halves of that level's induction deck [[catch-intro-slides-fluency]].
+- Put into the prompt as built on 2026-12-04, but James has not explicitly settled these (they are listed on each doc's last page): six-question practice set; Mild/Core/Spicy Speedy columns; ÷ facts never in Speedy; keep/drop bridge weeks; Year 2 x3/x4 and Term 4 columns; Year 2 Speedy at 30; Years 5-6 Speedy odd-week content needs a prompt line; 9-week terms.
+- 2026-12-04: wired into `IMPORTANT/CATCH MATH LESSON PROMPT.md` (now generic by year level: level map enabler/core/extender = one level either side; curriculum looked up from a reference file James has NOT supplied yet - prompt says ask for a paste until the path is filled in; do not wire in a file until he says so). Fluency is a queue per session number via `scripts/fluency_tracker.py` (next / record taught|override|not_held / status / report) over the permanent log `IMPORTANT/CATCH Fluency Tracker.json` (never hand-edit or reset; env CATCH_FLUENCY_TRACKER points tests elsewhere). Row ids `Y<level>-T<t>W<w>-S<s>` are plan positions (shared in `_fluency_ss_common.rows`). Full plan (all 1000 rows) is EMBEDDED as a generated appendix at the end of the CATCH prompt, between `<!-- BEGIN/END FLUENCY SCOPE AND SEQUENCE -->` markers, rewritten by `build_fluency_scope_sequence.py all --markdown` (2026-12-10, the user chose embedding over a linked file so the prompt works wherever it is pasted; prompt ~384 KB). The old standalone `IMPORTANT/CATCH Fluency Scope and Sequence.md` was deleted. Early-years rows carry `Picture:` text from `_fluency_vis.describe(spec)`.
+- Teacher suggestion column replaced the old fluency strategy column: overrides that session only, logged as override, the displaced row stays next.
+- 2026-12-04: Foundation (`F`, Mild = VCAA Foundation Level D, Spicy = L1) and Year 1 (`1`, Mild F, Spicy L2) added. They set VISUAL = True: every row has `mat` + a `vis` picture spec drawn by `builds/_fluency_vis.py` (PIL, auto-cropped), and links cite numbered elaborations (`VC2MFN04 e1`) checked against `builds/_vc2_early.py` (verbatim VCAA descriptors + all elaborations, Level D to L2, generated from the VCAA docx; Level D codes are `VC2MFDN..`). Foundation Speedy = 15-picture Quick Look, score /15, no timer (deviation from the 30-fact rule, a decision for James). Year 1 core keeps add/sub within 20 (VC2M1N04); past 20 and x/÷ are Level 2 bridge rows.
+- Builder gotcha: loop variables named `name` shadow the output filename in build() (bit twice: PROGRESSION and MATERIALS loops).

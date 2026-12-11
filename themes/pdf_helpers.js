@@ -1100,8 +1100,28 @@ function addRichResourceSlide(pres, config, theme, footer, notes) {
       let nameSize = baseName;
       while (nameSize > Math.min(11, baseName) && String(displayName).length * nameSize * 0.62 / 72 > textW) nameSize -= 1;
       const nameH = nameSize * 1.25 / 72;
-      const hasDesc = Boolean(res.description);
-      const blockH = nameH + (hasDesc ? 0.05 + Math.min(crowded ? 1 : 2, linesFor(res.description, descSize, textW)) * descSize * 1.25 / 72 : 0);
+      // The description gets only the lines the card can hold (renderers that
+      // ignore shrink-on-overflow would spill it onto the next card): step the
+      // size down to 9pt, trim to whole words, or leave it out. A crowded
+      // slide keeps its one small line and trims to that.
+      let desc = res.description ? String(res.description) : "";
+      let dSize = descSize;
+      let maxLines = 1;
+      if (!crowded) {
+        const roomFor = (pt) => Math.floor((cardH - 0.1 - nameH - 0.05) / (pt * 1.25 / 72));
+        while (desc && dSize > 9 && roomFor(dSize) < Math.min(2, linesFor(desc, dSize, textW))) dSize -= 1;
+        maxLines = Math.min(2, roomFor(dSize));
+        if (desc && maxLines < 1) desc = "";
+      }
+      if (desc && linesFor(desc, dSize, textW) > maxLines) {
+        const perLine = Math.max(1, Math.floor(textW / (dSize * 0.5 / 72)));
+        const words = desc.split(" ");
+        let cut = "";
+        while (words.length && (cut + " " + words[0]).trim().length + 3 <= perLine * maxLines) cut = (cut + " " + words.shift()).trim();
+        desc = cut.replace(/[.,;:]$/, "") + "...";
+      }
+      const hasDesc = Boolean(desc);
+      const blockH = nameH + (hasDesc ? 0.05 + Math.min(maxLines, linesFor(desc, dSize, textW)) * dSize * 1.25 / 72 : 0);
       const textY = cy + Math.max(crowded ? 0 : 0.08, (cardH - blockH) / 2);
       // Hyperlink lives in run options, NOT the addText options level:
       // options-level hyperlink makes PptxGenJS also link the whole text box
@@ -1114,9 +1134,9 @@ function addRichResourceSlide(pres, config, theme, footer, notes) {
         fontSize: nameSize, fontFace: FH, color: ink, bold: true, margin: 0, valign: "middle",
       });
       if (hasDesc) {
-        s.addText(String(res.description), {
+        s.addText(desc, {
           x: textX, y: textY + nameH + 0.05, w: textW, h: Math.max(crowded ? 0.12 : 0.2, cy + cardH - (crowded ? 0.02 : 0.06) - (textY + nameH + 0.05)),
-          fontSize: descSize, fontFace: FB, color: muted, valign: "top",
+          fontSize: dSize, fontFace: FB, color: muted, valign: "top",
           margin: 0, fit: "shrink", shrinkText: true,
         });
       }
